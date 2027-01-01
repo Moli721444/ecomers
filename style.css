@@ -1,0 +1,540 @@
+:root {
+    color-scheme: dark;
+    --sarmila-bg: #171426;
+    --sarmila-card: #231f38;
+    --sarmila-inset: #1b1930;
+    --sarmila-border: #494267;
+    --sarmila-text: #f5f0ff;
+    --sarmila-muted: #bdb5d1;
+    --sarmila-accent: #c4a7ff;
+    --sarmila-danger: #ff9fae;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, Arial, sans-serif;
+    color: var(--sarmila-text);
+    background: var(--sarmila-bg);
+    line-height: 1.6;
+}
+
+button,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--sarmila-accent);
+    outline-offset: 4px;
+}
+
+.sarmila-container {
+    width: min(94%, 1250px);
+    margin: auto;
+}
+
+.sarmila-header {
+    border-bottom: 1px solid var(--sarmila-border);
+    background: #1d1930;
+}
+
+.sarmila-navigation {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.sarmila-brand {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.sarmila-accent {
+    color: var(--sarmila-accent);
+}
+
+.sarmila-cart-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--sarmila-border);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+}
+
+#sarmila-count {
+    background: var(--sarmila-accent);
+    color: var(--sarmila-bg);
+    min-width: 25px;
+    text-align: center;
+    border-radius: 20px;
+    padding: 2px 7px;
+    font-size: 0.85rem;
+}
+
+.sarmila-heading {
+    padding: 50px 0 30px;
+}
+
+.sarmila-heading h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+
+.sarmila-heading h1 span {
+    color: var(--sarmila-accent);
+}
+
+.sarmila-heading p {
+    color: var(--sarmila-muted);
+    margin: 10px 0 0;
+}
+
+.sarmila-shop-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    padding-bottom: 40px;
+}
+
+.sarmila-catalogue-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+#sarmila-product-count,
+#sarmila-cart-summary {
+    color: var(--sarmila-muted);
+    font-size: 0.9rem;
+    margin: 5px 0;
+}
+
+#sarmila-category {
+    min-height: 44px;
+    padding: 10px 14px;
+    background: var(--sarmila-card);
+    color: var(--sarmila-text);
+    border: 1px solid var(--sarmila-border);
+    border-radius: 8px;
+    max-width: 100%;
+}
+
+.sarmila-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+    gap: 16px;
+}
+
+.sarmila-product {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--sarmila-border);
+    background: var(--sarmila-card);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.sarmila-product:hover {
+    transform: translateY(-5px);
+    border-color: var(--sarmila-accent);
+}
+
+.sarmila-art {
+    display: grid;
+    place-items: center;
+    height: 145px;
+    font-size: 4rem;
+    background: radial-gradient(ellipse at center, #55436f, #29213e);
+    border-bottom: 1px solid var(--sarmila-border);
+}
+
+.sarmila-art[data-tone="blue"] {
+    background: radial-gradient(ellipse at center, #354d78, #20283e);
+}
+
+.sarmila-art[data-tone="violet"] {
+    background: radial-gradient(ellipse at center, #594477, #2a203d);
+}
+
+.sarmila-art[data-tone="warm"] {
+    background: radial-gradient(ellipse at center, #73516a, #302239);
+}
+
+.sarmila-product-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px;
+}
+
+.sarmila-product-category {
+    margin: 0 0 5px;
+    font-size: 0.75rem;
+    color: var(--sarmila-muted);
+}
+
+.sarmila-product h3 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.sarmila-product-price {
+    margin: 12px 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--sarmila-accent);
+}
+
+.sarmila-button {
+    width: 100%;
+    min-height: 44px;
+    background: transparent;
+    border: 1px solid var(--sarmila-accent);
+    color: var(--sarmila-accent);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sarmila-product .sarmila-button {
+    margin-top: auto;
+}
+
+.sarmila-button:hover:not(:disabled),
+.sarmila-primary {
+    background: var(--sarmila-accent);
+    color: var(--sarmila-bg);
+}
+
+.sarmila-primary:hover:not(:disabled) {
+    background: #ddcaff;
+}
+
+.sarmila-cart {
+    min-width: 0;
+    background: var(--sarmila-card);
+    border: 1px solid var(--sarmila-border);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.sarmila-empty {
+    text-align: center;
+    background: var(--sarmila-inset);
+    border: 1px dashed var(--sarmila-border);
+    border-radius: 10px;
+    padding: 24px 12px;
+    margin-top: 20px;
+}
+
+.sarmila-empty p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.sarmila-empty span {
+    color: var(--sarmila-muted);
+    font-size: 0.85rem;
+}
+
+.sarmila-table-wrap {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.sarmila-cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.sarmila-cart-table th,
+.sarmila-cart-table td {
+    padding: 12px 5px;
+    border-bottom: 1px solid var(--sarmila-border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.sarmila-cart-table th {
+    color: var(--sarmila-muted);
+}
+
+.sarmila-cart-table th:last-child,
+.sarmila-cart-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.sarmila-cart-name {
+    display: block;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.sarmila-remove {
+    background: transparent;
+    color: var(--sarmila-danger);
+    border: none;
+    padding: 5px 0;
+    min-height: 32px;
+    font-size: 0.75rem;
+}
+
+.sarmila-quantity {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.sarmila-quantity button {
+    width: 32px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: var(--sarmila-inset);
+    border: 1px solid var(--sarmila-border);
+    color: var(--sarmila-text);
+    border-radius: 5px;
+}
+
+.sarmila-quantity button:hover:not(:disabled) {
+    border-color: var(--sarmila-accent);
+    color: var(--sarmila-accent);
+}
+
+.sarmila-quantity span {
+    min-width: 16px;
+    text-align: center;
+}
+
+.sarmila-totals {
+    margin-top: 24px;
+}
+
+.sarmila-totals > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+}
+
+.sarmila-totals span {
+    color: var(--sarmila-muted);
+}
+
+.sarmila-totals .sarmila-grand-total {
+    border-top: 1px solid var(--sarmila-border);
+    padding-top: 16px;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.sarmila-grand-total strong {
+    color: var(--sarmila-accent);
+}
+
+.sarmila-delivery-note {
+    font-size: 0.75rem;
+    color: var(--sarmila-muted);
+    margin-bottom: 20px;
+}
+
+.sarmila-clear {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: var(--sarmila-muted);
+    border: none;
+    min-height: 44px;
+    margin-top: 8px;
+}
+
+.sarmila-clear:hover:not(:disabled) {
+    color: var(--sarmila-danger);
+}
+
+.sarmila-storage,
+.sarmila-status {
+    font-size: 0.8rem;
+    color: var(--sarmila-muted);
+}
+
+.sarmila-status {
+    min-height: 25px;
+    padding-bottom: 15px;
+}
+
+.sarmila-dialog {
+    width: min(92%, 520px);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--sarmila-card);
+    color: var(--sarmila-text);
+    border: 1px solid var(--sarmila-border);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 20px 80px #0008;
+}
+
+.sarmila-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.sarmila-dialog-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.sarmila-close {
+    width: 44px;
+    height: 44px;
+    background: var(--sarmila-inset);
+    color: var(--sarmila-text);
+    border: 1px solid var(--sarmila-border);
+    border-radius: 8px;
+    font-size: 1.5rem;
+}
+
+.sarmila-demo-note {
+    color: var(--sarmila-muted);
+    font-size: 0.85rem;
+}
+
+.sarmila-order-list {
+    list-style: none;
+    padding: 0;
+}
+
+.sarmila-order-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--sarmila-border);
+    font-size: 0.9rem;
+}
+
+.sarmila-order-list li span:last-child {
+    white-space: nowrap;
+}
+
+.sarmila-footer {
+    text-align: center;
+    padding: 22px 15px;
+    border-top: 1px solid var(--sarmila-border);
+    color: var(--sarmila-muted);
+    font-size: 0.85rem;
+}
+
+.sarmila-footer p {
+    margin: 5px 0;
+}
+
+@media (max-width: 850px) {
+    .sarmila-shop-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sarmila-heading {
+        padding-top: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sarmila-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .sarmila-art {
+        height: 115px;
+        font-size: 3rem;
+    }
+
+    .sarmila-product-info {
+        padding: 12px;
+    }
+
+    .sarmila-cart {
+        padding: 15px;
+    }
+
+    .sarmila-product h3 {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .sarmila-products {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+    .sarmila-product:hover {
+        transform: none;
+    }
+}
