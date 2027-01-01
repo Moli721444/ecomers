@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171426">
+    <title>sarmila | DeskShop</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <header class="sarmila-header">
+        <div class="sarmila-container sarmila-navigation">
+            <a href="#sarmila-main" class="sarmila-brand">
+                Desk<span class="sarmila-accent">Shop.</span>
+            </a>
+
+            <a href="#sarmila-cart" class="sarmila-cart-link">
+                Cart <span id="sarmila-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="sarmila-main" class="sarmila-container">
+
+        <section class="sarmila-heading">
+            <h1>Desk <span>Essentials.</span></h1>
+            <p>Explore products designed for your everyday workspace.</p>
+        </section>
+
+        <div class="sarmila-shop-layout">
+
+            <section class="sarmila-catalogue">
+
+                <div class="sarmila-catalogue-heading">
+                    <div>
+                        <h2>Products</h2>
+                        <p id="sarmila-product-count"></p>
+                    </div>
+
+                    <select id="sarmila-category" aria-label="Product category">
+                        <option value="all">All Products</option>
+                        <option value="Stationery">Stationery</option>
+                        <option value="Desk Accessories">Desk Accessories</option>
+                    </select>
+                </div>
+
+                <div id="sarmila-products" class="sarmila-products"></div>
+
+            </section>
+
+            <section id="sarmila-cart" class="sarmila-cart">
+
+                <h2>Your Cart</h2>
+
+                <p id="sarmila-cart-summary">0 items</p>
+
+                <div id="sarmila-empty" class="sarmila-empty">
+                    <p>Your cart is empty.</p>
+                    <span>Add products to get started.</span>
+                </div>
+
+                <div id="sarmila-table-wrap" class="sarmila-table-wrap" hidden>
+
+                    <table class="sarmila-cart-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Product</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="sarmila-cart-items"></tbody>
+                    </table>
+
+                </div>
+
+                <div class="sarmila-totals">
+
+                    <div>
+                        <span>Subtotal</span>
+                        <strong id="sarmila-subtotal">₹0</strong>
+                    </div>
+
+                    <div>
+                        <span>Delivery</span>
+                        <strong id="sarmila-delivery">₹0</strong>
+                    </div>
+
+                    <div class="sarmila-grand-total">
+                        <span>Grand Total</span>
+                        <strong id="sarmila-total">₹0</strong>
+                    </div>
+
+                </div>
+
+                <p class="sarmila-delivery-note">
+                    Free delivery on orders of ₹500 or more.
+                </p>
+
+                <button id="sarmila-checkout"
+                        class="sarmila-button sarmila-primary"
+                        type="button"
+                        disabled>
+                    Checkout Preview
+                </button>
+
+                <button id="sarmila-clear"
+                        class="sarmila-clear"
+                        type="button"
+                        disabled>
+                    Clear Cart
+                </button>
+
+                <p id="sarmila-storage" class="sarmila-storage">
+                    Your cart is saved in this browser.
+                </p>
+
+            </section>
+
+        </div>
+
+        <p id="sarmila-status"
+           class="sarmila-status"
+           role="status"
+           aria-live="polite"></p>
+
+    </main>
+
+    <dialog id="sarmila-dialog"
+            class="sarmila-dialog"
+            aria-labelledby="sarmila-dialog-title">
+
+        <div class="sarmila-dialog-top">
+
+            <h2 id="sarmila-dialog-title">Order Summary</h2>
+
+            <button id="sarmila-close"
+                    class="sarmila-close"
+                    type="button"
+                    aria-label="Close checkout preview">
+                &times;
+            </button>
+
+        </div>
+
+        <p class="sarmila-demo-note">
+            This is a demonstration. No real order or payment is processed.
+        </p>
+
+        <ul id="sarmila-order-list" class="sarmila-order-list"></ul>
+
+        <div class="sarmila-totals">
+
+            <div>
+                <span>Subtotal</span>
+                <strong id="sarmila-order-subtotal">₹0</strong>
+            </div>
+
+            <div>
+                <span>Delivery</span>
+                <strong id="sarmila-order-delivery">₹0</strong>
+            </div>
+
+            <div class="sarmila-grand-total">
+                <span>Total</span>
+                <strong id="sarmila-order-total">₹0</strong>
+            </div>
+
+        </div>
+
+        <button id="sarmila-continue"
+                class="sarmila-button sarmila-primary"
+                type="button">
+            Continue Shopping
+        </button>
+
+    </dialog>
+
+    <footer class="sarmila-footer">
+        <p>Designed & Developed by Sarmila Maity</p>
+        <p>Educational E-Commerce Demo</p>
+    </footer>
+
+</body>
+</html>
